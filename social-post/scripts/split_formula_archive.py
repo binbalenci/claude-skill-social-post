@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "references" / "formulas.md"
 TARGET = ROOT / "references" / "formulas"
-HEADING = re.compile(r"^(?P<level>##|###) (?P<label>F\d+(?: mini)?)｜(?P<title>.+)$", re.M)
+HEADING = re.compile(r"^(?P<level>##|###) (?P<label>F\d+(?: mini)?)\s*[｜|]\s*(?P<title>.+)$", re.M)
 
 
 def target_name(label: str) -> str:
@@ -42,7 +42,7 @@ def split() -> list[dict[str, str]]:
         "",
         "## Formula files",
         "",
-        "只開任務需要的一個公式檔。共同演算法／選擇原則留在本索引；公式全文在 `formulas/`。",
+        "Open only the one formula file the task needs. The shared algorithm and selection principles stay in this index; the full text of each formula is in `formulas/`.",
         "",
         "| Formula | Title | File |",
         "|---|---|---|",

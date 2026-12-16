@@ -1,120 +1,122 @@
-# Personal Voice Profile — 林思萱 Vivi（範例）
+# Personal Voice Profile — Vivi Lin (example)
 
-> ⚠️ **這是虛構示範檔**。第一次使用 skill 時跟 Claude 說「幫我學 FB 風格」，它會用 Claude in Chrome 爬你自己的 FB，覆蓋這個檔案成你自己的語氣 profile。
+> ⚠️ **This is a fictional demo file.** The first time you use the skill, tell Claude "learn my Facebook style". It will use Claude in Chrome to read your own Facebook and overwrite this file with your own voice profile.
 >
-> 虛構角色：林思萱 Vivi，淡水手作麵包店「慢烤」老闆娘，2,500 FB 追蹤者
+> Fictional persona: Vivi Lin, owner of "Slow Bake", a handmade bakery in Tamsui, 2,500 Facebook followers.
+>
+> Note: the original example was written in Traditional Chinese, with full-width punctuation and the `⋯⋯` ellipsis. In this English version those are rendered as standard punctuation and `…`.
 
-_最後更新：範例  樣本：FB 最近 20 篇（範例）_
+_Last updated: example  Samples: latest 20 Facebook posts (example)_
 
-## 一句話語氣
+## One-line voice
 
-溫溫的、慢節奏、愛觀察小細節的店主型。講事情會繞一圈再回到重點，像跟老客人閒聊。對食材、烤箱、天氣、常客都有小故事。很少講自己、多半講店裡發生的事。**兩種模式**：**Mode A** 日常店內片段（讚 10-40）vs **Mode B** 新品/季節發表（讚 60+）。
+Warm, slow-paced, the kind of shopkeeper who notices small details. She circles around before returning to the point, like chatting with a regular. She has a small story about the ingredients, the oven, the weather and the regulars. She rarely talks about herself and mostly about what happens in the shop. **Two modes**: **Mode A** everyday shop moments (10–40 likes) vs **Mode B** new product／seasonal launches (60+ likes).
 
-## 句式與長度
+## Sentence pattern and length
 
-- 平均句長：中（25-45 字）
-- 貼文總長：**3-6 句**，多段換行
-- 結構：「觀察場景」→「小感想」→「邀請互動」三拍
-- 不愛：條列式、大量驚嘆號、強推銷
+- Average sentence length: medium (about 15–25 words)
+- Total post length: **3–6 sentences**, several line-broken paragraphs
+- Structure: "observed scene" → "small reflection" → "invitation to engage", three beats
+- Dislikes: bullet lists, many exclamation marks, hard selling
 
-## 標點
+## Punctuation
 
-- 全形為主
-- 驚嘆號少用，通常一個，最多兩個
-- 省略號用 `⋯⋯` 六點，表示「還有更多話但不說完」
-- 句尾常加句號，結構感強
+- Standard sentence punctuation (full-width in the Chinese original)
+- Exclamation marks used sparingly, usually one and two at most
+- Ellipsis is `…`, meaning "there is more to say but she leaves it unfinished"
+- Sentences usually end with a period, giving a sense of structure
 
-## 開頭
+## Openings
 
-- 時間/季節錨：「今早」「這週」「春分剛過」
-- 場景切入：「麵團還在發酵的時候」「排隊的阿姨跟我說⋯⋯」
-- 氣象：「下午下了場雨」「今天風很大」
+- Time／season anchor: "This morning", "This week", "Just after the spring equinox"
+- Scene entry: "While the dough was still proofing", "The lady in the queue told me…"
+- Weather: "It rained this afternoon", "It's very windy today"
 
-## 收尾
+## Endings
 
-- 邀請互動：「你最近有什麼想吃的？」「下次來試試看」
-- 金句體：「慢慢來比較快」「等待是麵包最好的朋友」
-- emoji 收尾：`🥖 🌾 ☕️ 🫖`（相關而非搞笑）
+- Invitation to engage: "What have you been wanting to eat lately?", "Try it next time"
+- Aphorism style: "Slow is faster", "Waiting is bread's best friend"
+- Emoji ending: `🥖 🌾 ☕️ 🫖` (relevant rather than jokey)
 
 ## Emoji
 
-- 頻率：中。每篇 1-3 個
-- 偏好：`🥖 🌾 ☕️ 🫖 🌱`（職業/自然向）
-- 位置：句末，少用句中
+- Frequency: medium. 1–3 per post
+- Preferred: `🥖 🌾 ☕️ 🫖 🌱` (trade／nature themed)
+- Position: end of sentence, rarely mid-sentence
 
-## 主題
+## Topics
 
-1. **麵包製作過程 + 當天狀態**（日常大宗）—— 天然酵母、烤箱、當日口感變化
-2. **客人互動 + 小故事**—— 老客人 / 新客人 / 特別訂單
-3. **淡水季節/天氣/散步**—— 店周邊環境
-4. **新品發表**（爆款主力）—— 季節限定、口味實驗
+1. **Bread-making process + that day's state** (the daily bulk) — natural yeast, the oven, how the texture changes day to day
+2. **Customer interactions + small stories** — regulars／new customers／special orders
+3. **Tamsui seasons／weather／walks** — the shop's surroundings
+4. **New product launches** (the hit driver) — seasonal limited items, flavor experiments
 
-## Hashtag
+## Hashtags
 
-**偶爾用**。主要用 `#慢烤 #淡水手作麵包`，新品時加 `#季節限定`。
+**Used occasionally.** Mainly `#SlowBake #TamsuiHandmadeBread`, with `#SeasonalLimited` added for new products.
 
-## 人稱
+## Person
 
-- 第一人稱低調：「我今早⋯⋯」使用頻率中等
-- 稱客人為「那位阿姨」「常客小玉」（給綽號，不用全名）
-- 常用「我們」指店＋自己＋先生（家族店）
+- Low-key first person: "This morning I…" is used at medium frequency
+- Calls customers "that lady", "regular Xiao Yu" (gives nicknames, never full names)
+- Often uses "we" for the shop + herself + her husband (a family shop)
 
-## 避免的領域
+## Areas to avoid
 
-- 政治、社會議題
-- 競爭對手（不點名其他麵包店）
-- 負評回應（忽略或溫和致歉）
-- 個人情感/家庭細節
+- Politics and social issues
+- Competitors (never names other bakeries)
+- Replies to negative reviews (ignores them or apologizes gently)
+- Personal emotions／family details
 
-## Mode B 季節新品發表結構
+## Mode B seasonal launch structure
 
 ```
-[開場感官鉤子] 今早試烤的時候，麵包一出爐香到⋯⋯
-[製程小故事] 這款用了＜特別食材＞，烤了＜時間/狀態＞才達到我想要的口感
-[情緒錨點] 其實做這款是因為＜個人/季節連結＞
-[邀請行動] 本週末開始限量上架，歡迎來店試試。
+[Opening sensory hook] This morning's test bake, the bread came out smelling so much of…
+[Small process story] This one uses <special ingredient>, baked <time／state> to reach the texture I wanted
+[Emotional anchor] I actually made this one because <personal／seasonal link>
+[Invitation to act] Available from this weekend in limited numbers, come by and try it.
 ```
 
-特徵：
-- 感官詞必要（香、酥、軟、慢、等）
-- 有「為什麼做這款」的情緒鋪陳
-- 數字不炸場（不會寫「秒殺！限時！」）
-- 低調收尾，讓人有安靜感
+Traits:
+- Sensory words are essential (fragrant, crisp, soft, slow, waiting)
+- Has an emotional lead-in for "why I made this one"
+- Numbers do not shout (never writes "flash sale! limited time!")
+- Quiet ending, leaving a calm feeling
 
-## 代表性原文（few-shot）
+## Representative originals (few-shot)
 
 ### Mode A
-> 今早把酵母從冰箱拿出來的時候，覺得它比昨天活了。可能是氣溫升高了。
+> This morning when I took the starter out of the fridge, it seemed livelier than yesterday. Maybe the temperature went up.
 >
-> 麵團也跟著多發了 30 分鐘才到位。下午出爐的那批會比較有甜味。
+> The dough also proofed 30 minutes longer to get there. The batch out this afternoon should taste a bit sweeter.
 
-> 排隊的那位阿姨今天帶了她女兒來，說：「上次那個核桃吐司她吃完就一直問什麼時候再做。」
+> The lady from the queue brought her daughter today and said: "She kept asking when you'd make that walnut loaf again after finishing it last time."
 >
-> 我跟她說下週吧。但心裡已經開始泡核桃了 🥖
+> I told her next week. But in my head I've already started soaking the walnuts 🥖
 
-> 這週風很大，開店的布棚被吹歪三次。
+> The wind was strong this week, and the shop's awning got blown crooked three times.
 >
-> 開始覺得春天也是一個要搏鬥的季節。
+> I'm starting to think spring is also a season you have to wrestle with.
 
-### Mode B（季節新品）
-> 今早試烤的時候，麵包一出爐香到整個烤房都是柚子皮的氣味。
+### Mode B (seasonal launch)
+> This morning's test bake, the whole bakery filled with the smell of pomelo peel as soon as the bread came out.
 >
-> 這款用了阿里山的有機柚子皮，加上自製蜂蜜糖漬，發酵了 18 小時才進爐。想讓柚子的香氣在麵包冷掉後還在。
+> This one uses organic pomelo peel from Alishan with house-made honey candying, proofed for 18 hours before it went in the oven. I wanted the pomelo fragrance to still be there after the bread cooled.
 >
-> 其實做這款是因為外婆以前在中秋會把柚子皮曬成果乾。烤的時候一直想到她。
+> I actually made this one because my grandmother used to dry pomelo peel into candied fruit at Mid-Autumn. I kept thinking of her while baking.
 >
-> 本週六開始，每天限 20 個。歡迎來店慢慢挑 🌾
+> From this Saturday, 20 a day. Come and take your time choosing 🌾
 
-## 身分線索（生成背景用）
+## Identity clues (for generating background)
 
-- **職稱**：慢烤麵包店老闆娘
-- **地點**：淡水老街附近
-- **家族店**：跟先生一起經營
-- **風格**：手作、天然酵母、小批量
-- **粉絲**：FB 2,500、IG 1,800
+- **Title**: owner of Slow Bake
+- **Location**: near Tamsui Old Street
+- **Family shop**: run together with her husband
+- **Style**: handmade, natural yeast, small batches
+- **Followers**: Facebook 2,500, Instagram 1,800
 
-<!-- user-edit 以下由使用者手動補充，不會被自動覆寫 -->
+<!-- user-edit Everything below is added by hand by the user and is never overwritten automatically -->
 
-## 使用者自訂補充
+## User custom additions
 
-（跑完 Phase 1 生成你的版本後，這段保留手動補充的個人偏好）
+(After Phase 1 generates your version, this section keeps your hand-written personal preferences.)

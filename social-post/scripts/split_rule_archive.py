@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "references" / "rules.md"
 RULE_DIR = ROOT / "references" / "rules"
 MANIFEST = RULE_DIR / "manifest.json"
-HEADING = re.compile(r"^## (R\d+)：\s*(.*)$", re.M)
+HEADING = re.compile(r"^## (R\d+)\s*[：:]\s*(.*)$", re.M)
 
 
 def parse(text: str) -> tuple[str, list[tuple[int, str, str]]]:
@@ -36,9 +36,9 @@ def parse(text: str) -> tuple[str, list[tuple[int, str, str]]]:
 def index_text(prefix: str, rules: list[tuple[int, str, str]]) -> str:
     rule_ids = [rule_id for rule_id, _, _ in rules]
     navigation = f"R{min(rule_ids)}-R{max(rule_ids)}"
-    output = [prefix.rstrip(), "", "---", "", f"## {navigation} navigation", "", "每條永久規則已拆成獨立檔案。只讀任務相關的 R，避免一次載入整本規則庫。", "", "| R | 標題 | 狀態 | 檔案 |", "|---:|---|---|---|"]
+    output = [prefix.rstrip(), "", "---", "", f"## {navigation} navigation", "", "Each permanent rule is split into its own file. Read only the R relevant to the task, so the whole rulebook is not loaded at once.", "", "| R | Title | Status | File |", "|---:|---|---|---|"]
     for rule_id, title, _ in sorted(rules):
-        if "廢除" in title or "撤回" in title:
+        if "廢除" in title or "撤回" in title or re.search(r"\b(?:deprecated|retired|withdrawn)\b", title, re.I):
             status = "deprecated"
         elif "🧪" in title or "emerging" in title.casefold():
             status = "emerging"

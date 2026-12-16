@@ -1,71 +1,71 @@
 # Setup
 
-## 1. 安裝 skill
+## 1. Install the skill
 
-Clone repo，將 `social-post/` 複製到其中一個位置：
+Clone the repo and copy `social-post/` to one of these locations (copy it, do not symlink it):
 
-- Codex：`~/.codex/skills/social-post/`
-- Claude Code：`~/.claude/skills/social-post/`
+- Codex: `~/.codex/skills/social-post/`
+- Claude Code: `~/.claude/skills/social-post/`
 
-Windows PowerShell（Codex）：
+Windows PowerShell (Codex):
 
 ```powershell
-git clone https://github.com/Hao0321/claude-skill-social-post.git
+git clone https://github.com/binbalenci/claude-skill-social-post.git
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
 Copy-Item -Recurse ".\claude-skill-social-post\social-post" "$env:USERPROFILE\.codex\skills\social-post"
 ```
 
-## 2. 建立私人工作檔
+## 2. Create your private working files
 
-在安裝後的 `social-post/` 目錄執行：
+Run this in the installed `social-post/` directory:
 
 ```powershell
 Copy-Item style_profile.example.md style_profile.md
 Copy-Item content_plan.example.md content_plan.md
 ```
 
-這兩個檔案與日後建立的 `data/` 都不應提交到公開 fork。
+Neither file, nor the `data/` folder created later, should ever be committed to a public fork.
 
-## 3. 初始化語氣與內容計畫
+## 3. Initialize your voice and content plan
 
-依序告訴 agent：
+Tell the agent, in order:
 
 ```text
-幫我學 FB 風格
-幫我排 14 天社群內容
+Learn my Facebook style
+Plan 14 days of social content for me
 ```
 
-如果要從已登入的社群頁面讀貼文或實際發布，環境還需要可控制瀏覽器的工具。規劃、撰稿與數據分析不需要瀏覽器。
+If you want it to read posts from a logged-in social page or actually publish, the environment also needs a tool that can control a browser. Planning, drafting and data analysis do not need a browser.
 
-## 4. 發布安全閘
+## 4. Publishing safety gate
 
-告訴 agent「今天發一篇」後，它會先產出各平台草稿。送出前應該：
+After you tell the agent "post something today", it first produces a draft for each platform. Before sending, it should:
 
-1. 顯示完整正文。
-2. 核對平台與目前登入帳號。
-3. 取得當前對話中的明確確認。
+1. Show the full body text.
+2. Check the platform and the account currently logged in.
+3. Get an explicit confirmation in the current conversation.
 
-未確認就不發布，也不代為登入、切換隱私或刪除貼文。
+Without confirmation it does not publish, and it never logs in for you, changes privacy settings or deletes posts.
 
-## 5. 記錄成效
+## 5. Log performance
 
-先複製 example bundle 並換成自己的數據：
+First copy the example bundle and replace it with your own numbers:
 
 ```powershell
 Copy-Item references/outcome-bundle.example.json my-outcome.json
 python scripts/log_outcome.py my-outcome.json
 ```
 
-第一個指令只 dry-run。確認內容後才寫入：
+The first command is a dry run only. Write only after you have checked the content:
 
 ```powershell
 python scripts/log_outcome.py my-outcome.json --write
 python scripts/social_data.py validate
 ```
 
-同一貼文日後追加快照時，bundle 可以省略 `post`，只保留新的 `snapshot`；舊快照不會被覆蓋。
+When you later append a snapshot for the same post, the bundle may omit `post` and keep only the new `snapshot`; old snapshots are never overwritten.
 
-## 6. 比較系列與規則
+## 6. Compare series and rules
 
 ```powershell
 python scripts/social_data.py summary --series your-series-id
@@ -73,12 +73,13 @@ python scripts/build_rule_registry.py --write
 python scripts/self_test.py
 ```
 
-只比較 maturity 接近的快照。若故事、首幀、文案與發布時間一起改變，必須列為 confound，不能稱為乾淨 A/B。
+Compare only snapshots of similar maturity. If the story, first frame, copy and publish time change together, they must be listed as a confound and cannot be called a clean A/B test.
 
 ## Troubleshooting
 
-- `invalid published_at`：時間需使用 ISO 8601 並包含 offset，例如 `2026-08-11T19:49:00+08:00`。
-- `unknown post_id`：首次寫入需要 `post`＋`snapshot`；追加快照才可省略 `post`。
-- 發到錯帳號風險：發布前截圖或讀取 compose 畫面，讓使用者確認帳號。
-- 平台 UI 改版：重新讀取當下 DOM／accessibility state，更新對應平台 reference 或 `references/chrome-comment-adapter.md`；不要把舊 CSS selector 當成長期合約。
-- P5 掃描被拒絕：先用 `browser-scan-request` 把當前 session、帳號、貼文與期限寫入本機 ledger，再讓 scan receipt 回綁輸出的 request ID；不可讓 Chrome 自己宣告 scope。
+- `invalid published_at`: the time must use ISO 8601 and include an offset, for example `2026-08-11T19:49:00+08:00`.
+- `unknown post_id`: the first write needs `post` + `snapshot`; only appending a snapshot may omit `post`.
+- Risk of posting to the wrong account: take a screenshot or read the compose screen before publishing, and have the user confirm the account.
+- Platform UI redesign: re-read the current DOM／accessibility state and update the matching platform reference or `references/chrome-comment-adapter.md`; do not treat old CSS selectors as a long-term contract.
+- P5 scan rejected: first use `browser-scan-request` to write the current session, account, post and deadline into the local ledger, then have the scan receipt bind back to the printed request ID; never let Chrome declare the scope itself.
+- On macOS, if `self_test.py` or `workbench_test.py` fails with "linked workspace is not supported", set `TMPDIR` to a resolved path such as `/private/tmp/sp-test` (`/var` is a symlink).

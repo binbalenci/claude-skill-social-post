@@ -1,104 +1,104 @@
 # Outcome learning workflow
 
-## 目錄
+## Contents
 
-- 資料來源層級
+- Data source hierarchy
 - Log Outcome
 - Post analysis contract
 - Optimize Patterns
-- Schema 原則
-- 因果與證據邊界
-- 指令
+- Schema principles
+- Causation and evidence boundaries
+- Commands
 
-## 資料來源層級
+## Data source hierarchy
 
-1. `data/posts.jsonl`：貼文本體、發布條件、caption variant。
-2. `data/insight_snapshots.jsonl`：同一貼文可有多個時間快照，永遠保留 `captured_at` 與 maturity。
-3. `data/account_snapshots.jsonl`：帳號 7／30／90 天滾動總覽；不綁任何單篇貼文。
-4. `data/experiments.jsonl`：跨貼文假設、變因、confound、證據狀態與下一輪測試。
-5. `data/corrections.jsonl`：既有 event 的事實修正；append-only，原始列不覆寫。
-6. `data/rule_registry.json`：由 `references/rules/RNN.md` 生成的導航，不是規則正文。
-7. `references/case_studies.md`：舊案例索引；個別全文在 `references/cases/`，只作歷史證據。
+1. `data/posts.jsonl`: the post body, publishing conditions and caption variants.
+2. `data/insight_snapshots.jsonl`: one post can have several time snapshots; always keep `captured_at` and maturity.
+3. `data/account_snapshots.jsonl`: rolling 7／30／90-day account overviews; not tied to any single post.
+4. `data/experiments.jsonl`: cross-post hypotheses, variables, confounds, evidence status and the next round of testing.
+5. `data/corrections.jsonl`: factual corrections to existing events; append-only, and original rows are never overwritten.
+6. `data/rule_registry.json`: navigation generated from `references/rules/RNN.md`, not the rule text.
+7. `references/case_studies.md`: the old case index; individual full texts are in `references/cases/` and serve only as historical evidence.
 
-不得再把新數據只寫進 prose。結構化資料是成效事實的 canonical source；Markdown 只留解讀與人類可讀摘要。
+Never again write new data only into prose. Structured data is the canonical source of performance facts; Markdown keeps only interpretation and human-readable summaries.
 
-任何其他 Skill 收到 FB／IG／YouTube／Threads／X 的流量、演算法、留存、受眾或轉化證據時，都要路由到本資料層。專門 Skill 可保留診斷方法，但不得另存一套會漂移的 outcome memory。跨平台同內容要共用永久 `post_id`，平台各自建 snapshot；只有 Meta 合併卡片時只記 reference，不虛構缺少的平台完整洞察。
+Whenever any other Skill receives traffic, algorithm, retention, audience or conversion evidence for FB／IG／YouTube／Threads／X, it must route it to this data layer. A dedicated Skill may keep its diagnostic methods but must not keep a second outcome memory that drifts apart. For the same content across platforms, share a permanent `post_id` and let each platform create its own snapshot. With only a combined Meta card, record a reference only and never invent the missing full platform insights.
 
-X 快照只記平台實際提供的 impressions／views、互動類別、點擊、停留、追蹤與下游轉化；缺少的欄位維持 `null`。公開 For You 原始碼的權重對應的是個別讀者的預測，不得套到貼文總互動數生成「演算法分數」。若以公開機制提出實驗假設，在 experiment 記來源 commit、可觀測指標、maturity 與 confound；規則是否成立仍由私有實測決定，見 `x.md`。
+An X snapshot records only the impressions／views, engagement categories, clicks, dwell, follows and downstream conversions that the platform actually provides; missing fields stay `null`. The weights in the public For You source code correspond to predictions for individual readers, and must not be applied to a post's total engagement to generate an "algorithm score". If you propose an experiment hypothesis from the public mechanism, record the source commit, observable metrics, maturity and confound in the experiment. Whether a rule holds is still decided by private measurement; see `x.md`.
 
 ## Log Outcome
 
-1. 確認貼文 identity、平台、發布時間與時區。
-2. 每組截圖視為一個 snapshot，不覆蓋前一次。記錄截圖時間；不知道就標 `captured_at_confidence: low`，不要猜成最終值。
-   帳號期間總覽使用 `account_snapshot_id`、`platform`、`window_days` 與 `captured_at`；不要建立假的 `post_id`。
-   只有發布確認、但尚無任何成效值的事件保留 `measurement_status:awaiting_data` 並設 `aggregation_eligible:false`；不得讓 null／placeholder snapshot 進 latest outcome 或 pattern aggregation。
-3. IG／FB 合併面板保留 total，也記可取得的平台拆分。未拆出的 follower／follow 指標加 scope note。
-4. UI 顯示率保留在 `rates_reported`；手算 derived metric 不覆蓋 UI 值。
-5. Retention 圖沒有精確座標時只寫 curve note，不偽造百分比。
-6. 平台縮寫值、`<0.1%`、圖上目測值分別以 `metric_qualifiers` 標成 `rounded`、`upper_bound`、`visual_estimate`；未標者才視為 exact。`metrics` 內的值用直接欄位名；位於 benchmark、audience 或其他巢狀物件的值用相對於 snapshot 根節點的 dotted path。
-7. 發現發布時間、片長或舊快照精度錯誤時，bundle 追加 `correction`；不得直接重寫既有 JSONL event。Correction 不可改任何 identity field。
-8. 先 dry-run bundle，再以 `--write` 寫入；最後跑 validate。
+1. Confirm the post's identity, platform, publish time and timezone.
+2. Treat each set of screenshots as one snapshot, never overwriting the previous one. Record the screenshot time; if unknown, mark `captured_at_confidence: low` and never guess it as the final value.
+   Account period overviews use `account_snapshot_id`, `platform`, `window_days` and `captured_at`; never create a fake `post_id`.
+   An event that has only a publish confirmation but no performance values yet keeps `measurement_status:awaiting_data` and sets `aggregation_eligible:false`; a null／placeholder snapshot must not enter latest outcome or pattern aggregation.
+3. For a combined IG／FB dashboard, keep the total and also record any available platform split. Add a scope note for follower／follow metrics that were not split out.
+4. Keep the UI-displayed rates in `rates_reported`; a hand-calculated derived metric never overwrites the UI value.
+5. When a retention chart has no exact coordinates, write only a curve note and never fake percentages.
+6. Platform-abbreviated values, `<0.1%` and values eyeballed from a chart are marked in `metric_qualifiers` as `rounded`, `upper_bound` and `visual_estimate` respectively; only unmarked values count as exact. Values inside `metrics` use direct field names; values inside benchmark, audience or other nested objects use a dotted path relative to the snapshot root.
+7. When you find an error in a publish time, a video duration or the precision of an old snapshot, the bundle appends a `correction`; never rewrite an existing JSONL event directly. A correction must not change any identity field.
+8. Dry-run the bundle first, then write with `--write`; finally run validate.
 
 ## Post analysis contract
 
-每篇 learned post 都必須明示以下狀態，不能只靠 caption 是否非空來判斷可否學習：
+Every learned post must state the following statuses explicitly; whether it can be learned from must not be judged by whether the caption is non-empty alone:
 
-- `analysis_status` 只用 `pending／complete／excluded_placeholder`。
-- `analysis_version` 記錄產生目前特徵的分析器版本；未分析的新 post 使用 `pending`。
-- `analysis_eligible` 只有完成且證據足夠的真實 caption 才能是 `true`。
-- `caption_sha256` 綁定 UTF-8 caption 原文；caption 改動後舊分析必須失效並重新產生。
-- `published_at_confidence`、`caption_confidence` 與 `analysis_evidence` 明示時間、文案和分析的證據邊界。
+- `analysis_status` uses only `pending／complete／excluded_placeholder`.
+- `analysis_version` records the version of the analyzer that produced the current features; a new unanalyzed post uses `pending`.
+- `analysis_eligible` can be `true` only for a real caption that is complete and has enough evidence.
+- `caption_sha256` binds the UTF-8 caption original text; after the caption changes, the old analysis must be invalidated and regenerated.
+- `published_at_confidence`, `caption_confidence` and `analysis_evidence` state the evidence boundaries of the time, the copy and the analysis.
 
-`analysis_status:complete` 必須保留可重算與可比較的完整特徵：
+`analysis_status:complete` must keep the full features that can be recomputed and compared:
 
-1. `format_features`：surface、caption layout、字數、去空白字數、內容字數、空格、段落、明示換行、分隔塊、逗號／頓號／句號／問號／驚嘆號、引號／書名號、連結、hashtag、emoji 與明示 CTA 數。Facebook 黑底白字另記背景、字色、字重、置中與實際觀測行數；Reel／Short／短劇另記 `vertical_9_16`，不得以 caption 換行冒充 UI 自動換行。
-2. `wording_features`：opening、hook、mechanism、differentiator、proof style、keywords、named entities、numbers observed、numeric language、voice、punctuation style 與 CTA。未知值用 `null`／空清單，不用推測補齊；可由完整 caption 確認「確實沒有」時，另用 `proof_present:false`、`cta_type:none`、`explicit_cta:0` 等欄位區分「已知不存在」與「尚未取得」。
-3. `publication_context`：由 `published_at` 與 timezone 重算並驗證 `local_date`、`weekday_zh_tw`、`local_time`（`HH:mm`）與 daypart；不得依截圖手機狀態列時間猜發布分鐘。
-4. 同稿跨平台若有逐平台證據，另存 `platform_publications`：每個平台自己的 `published_at`、IANA timezone、`sync_mode`、caption SHA-256 與 media SHA-256。沒有逐平台收據或媒體 digest 時不要填假值，保留共同發布時間與信心即可。
-5. 穩定的文案與包裝特徵屬 post，不藏在某一平台的 insight snapshot；snapshot 只保存該次觀測的成效與平台脈絡。
+1. `format_features`: surface, caption layout, word count, count without whitespace, content count, spaces, paragraphs, explicit line breaks, separator blocks, commas／enumeration commas／periods／question marks／exclamation marks, quotes／title brackets, links, hashtags, emoji and the number of explicit CTAs. For Facebook white-on-black posts, also record background, text color, font weight, centering and the actual observed line count. For Reel／Short／short drama, also record `vertical_9_16`, and never use caption line breaks to pose as the UI's automatic wrapping.
+2. `wording_features`: opening, hook, mechanism, differentiator, proof style, keywords, named entities, numbers observed, numeric language, voice, punctuation style and CTA. Use `null`／an empty list for unknown values and never fill them in by guessing. When the full caption can confirm that something "really is absent", use fields such as `proof_present:false`, `cta_type:none` and `explicit_cta:0` to distinguish "known not to exist" from "not yet obtained".
+3. `publication_context`: recompute and verify `local_date`, `weekday_zh_tw`, `local_time` (`HH:mm`) and daypart from `published_at` and timezone; never guess the publish minute from the phone status-bar time in a screenshot.
+4. For the same copy across platforms, if there is per-platform evidence, also store `platform_publications`: each platform's own `published_at`, IANA timezone, `sync_mode`, caption SHA-256 and media SHA-256. Without a per-platform receipt or media digest, do not fill in fake values; keep the shared publish time and confidence.
+5. Stable copy and packaging features belong to the post and are not hidden in one platform's insight snapshot; the snapshot stores only that observation's performance and platform context.
 
-caption 被截斷、只看見片名／集數代稱、或仍等待完整資料時：
+When a caption is truncated, only a title／episode stand-in is visible, or the full data is still awaited:
 
-- 用 `excluded_placeholder` 或 `pending`，並強制 `analysis_eligible:false`。
-- placeholder 可保存實際可見字串及 exclusion reason，但不得把未知的 hook、版型、關鍵字、語氣或 CTA 當成已觀測事實。
-- pending／placeholder 不進 voice、keyword、timing 或 pattern aggregation；補到原始證據後再以 append-only correction 升級。
+- Use `excluded_placeholder` or `pending`, and force `analysis_eligible:false`.
+- A placeholder may keep the actually visible string and the exclusion reason, but must not treat an unknown hook, layout, keywords, tone or CTA as an observed fact.
+- Pending／placeholder posts do not enter voice, keyword, timing or pattern aggregation; once the original evidence is obtained, upgrade them with an append-only correction.
 
 ## Optimize Patterns
 
-分析前先用 feature matrix 連結 post 特徵與同平台、同 maturity 的 latest eligible snapshot；series summary 只作 KPI 總覽。先排除 `pending`、`excluded_placeholder`、`analysis_eligible:false`、caption hash 不符、analysis version 無效、`awaiting_data` 或 `aggregation_eligible:false`。比較順序：
+Before analysis, use the feature matrix to link post features with the latest eligible snapshot of the same platform and same maturity; the series summary is only a KPI overview. First exclude `pending`, `excluded_placeholder`, `analysis_eligible:false`, a mismatched caption hash, an invalid analysis version, `awaiting_data` or `aggregation_eligible:false`. Comparison order:
 
-Matrix 的 outcome 不只驗證固定 KPI。每個適用但未被固定 schema 命名的平台子樹（例如 YouTube 搜尋詞、48 小時來源、外部來源、推薦內容、營利與內容包裝）都必須原值進入 `extended_analytics`，並由 `coverage` 逐子樹 exact-compare。少一棵、值漂移或憑空多一棵都不能宣稱完整；私人 evidence 路徑與 digest 則只留在 canonical ledger，不進生成 context。
+The matrix's outcome does not just validate the fixed KPIs. Every applicable platform subtree that the fixed schema does not name (for example YouTube search terms, 48-hour sources, external sources, recommended content, monetization and content packaging) must enter `extended_analytics` with its original value, and `coverage` exact-compares it subtree by subtree. A missing subtree, a drifted value or a subtree out of nowhere all block any claim of completeness; private evidence paths and digests stay only in the canonical ledger and never enter the generated context.
 
-1. 平台 scope、觀測時間與 maturity 是否相近、是否 plateau；不同 maturity 不直接排終局勝負。
-2. Watch quality：平均觀看占片長、略過率、首段／片尾曲線。
-3. Distribution：Reels＋探索、個人檔案、非粉絲。
-4. Conversion：follow／play、follow／reach、profile／reach。
-5. Content 與 packaging：cold open、standalone premise、字幕／語言、caption 長度、段落／分隔、標點、關鍵字、語氣、CTA、黑底白字或影片版型、首幀與時段。
+1. Whether the platform scope, observation time and maturity are similar and whether it has plateaued; different maturities are never directly ranked for a final win.
+2. Watch quality: average watch as a share of duration, skip rate, opening／ending curves.
+3. Distribution: Reels + Explore, profile, non-followers.
+4. Conversion: follow／play, follow／reach, profile／reach.
+5. Content and packaging: cold open, standalone premise, subtitles／language, caption length, paragraphs／separators, punctuation, keywords, tone, CTA, white-on-black or video layout, first frame and time slot.
 
-兩集同時改了故事、首幀與 caption，不得稱為 A/B。先列共變量與 confound，再說哪個解釋目前最有力。
+If two episodes changed the story, first frame and caption together, never call it an A/B test. First list the covariates and confounds, then say which explanation is currently strongest.
 
-## Schema 原則
+## Schema principles
 
-- ID 永久不改：`post_id`、`snapshot_id`、`experiment_id`。
-- 時間使用 ISO 8601＋offset，例如 `2026-08-11T14:56:00+08:00`。
-- Learned post 必須有可驗證的 `analysis_status／analysis_version／analysis_eligible／caption_sha256`；只有 `complete＋true` 才可進 pattern learning。
-- 日期、星期與 `HH:mm` 是由發布 timestamp 衍生的可驗證欄位；衍生值不一致就 fail，不同欄位不得各自成為漂移的 source of truth。
-- 百分比一律存 0–100，不存 0–1。
-- Missing value 用 `null`，不填 0。
-- Measurement qualifier 只用 `exact／rounded／lower_bound／upper_bound／visual_estimate／not_reported`；巢狀 measurement 以 dotted path 指向實際存在的值，validator 會拒絕失效路徑。
-- Evidence status 只用 `hypothesis／emerging／validated／deprecated`。
-- 同系列多集不等於獨立樣本；在 `independent_samples` 明示。
+- IDs never change: `post_id`, `snapshot_id`, `experiment_id`.
+- Times use ISO 8601 + offset, for example `2026-08-11T14:56:00+08:00`.
+- A learned post must have verifiable `analysis_status／analysis_version／analysis_eligible／caption_sha256`; only `complete + true` may enter pattern learning.
+- The date, weekday and `HH:mm` are verifiable fields derived from the publish timestamp; an inconsistent derived value must fail, and the different fields must not each become a drifting source of truth.
+- Percentages are always stored as 0–100, never 0–1.
+- A missing value uses `null`, never 0.
+- Measurement qualifiers use only `exact／rounded／lower_bound／upper_bound／visual_estimate／not_reported`; a nested measurement points to an actually existing value with a dotted path, and the validator rejects invalid paths.
+- Evidence status uses only `hypothesis／emerging／validated／deprecated`.
+- Several episodes of one series are not independent samples; state this in `independent_samples`.
 
-## 因果與證據邊界
+## Causation and evidence boundaries
 
-- Caption 可是分類／搜尋／轉化訊號，但不能替代影片留存。
-- 早期 snapshot 只能報趨勢，不做終局勝負。
-- 發布日期、星期與分鐘只能先列為候選變因，不能由單篇或同系列共變資料直接推成因果；同一精確分鐘若同時出現高低差異很大的結果，就不是已驗證的爆款時段。
-- `n=3` 同系列可降低單點偶然，不能直接升成跨題材定律。
-- 規則升級需符合 `references/rules.md` 索引頂部的證據強度公約，正文寫回對應 `references/rules/RNN.md`。
-- 平台規格與演算法會變；若結論依賴當前官方規則，先查權威來源並記 last verified。
+- A caption can be a categorization／search／conversion signal, but cannot replace video retention.
+- An early snapshot can only report a trend, never a final win.
+- Publish date, weekday and minute can only be listed as candidate variables first, and cannot be inferred directly as causes from a single post or from covarying data within a series; if the same exact minute shows both very high and very low results, it is not a validated hit slot.
+- `n=3` within a series can reduce single-point luck, but cannot be promoted directly into a cross-topic law.
+- A rule promotion must meet the evidence-strength convention at the top of the `references/rules.md` index, and the text is written back to the matching `references/rules/RNN.md`.
+- Platform specs and algorithms change; if a conclusion depends on the current official rules, check the authoritative source first and record last verified.
 
-## 指令
+## Commands
 
 ```powershell
 $env:PYTHONUTF8='1'

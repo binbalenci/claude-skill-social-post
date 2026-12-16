@@ -1,39 +1,41 @@
 # Voice quick card
 
-這是 P2 預設只讀的**公開範本**，不是任何作者的個人語氣。安裝後用自己的樣本改寫；完整 few-shot 與學習證據放私人 `style_profile.md`，不要把私人原文提交到公開 fork。若只有這份範本或 GitHub 公開檔，不能宣稱已學會某位作者的格式；先取得該作者的私人 quick card、同類原文，或將產物標成未校準初稿。
+This is the **public template** that P2 reads by default. It is not any author's personal voice. After installing, rewrite it with your own samples; keep the full few-shot examples and learning evidence in the private `style_profile.md`, and never commit private original text to a public fork. If you only have this template or the public GitHub files, you cannot claim to have learned an author's format. First obtain that author's private quick card or same-type original posts, or label the output an uncalibrated draft.
 
-## 優先序
+## Priority
 
-使用者當輪明示 > 安全與平台限制 > 本卡 > 目標公式。公式只管骨架，不能取代真實聲音。
+The user's explicit instruction this turn > safety and platform limits > this card > the target formula. A formula governs only the skeleton and cannot replace a real voice.
 
-## 先填這五項
+## Fill in these five first
 
-- 核心語氣：`直接／溫暖／技術／幽默…`
-- 句長與段落：`短句／長句；密集／留白`
-- 常用開頭：`結果／反差／故事／問題…`
-- 常用收尾：`無 CTA／留言／追蹤／購買…`
-- 禁用模式：`公關腔、過度 emoji、假數字…`
+Replace each angle-bracket placeholder below with your own text; the governance bootstrap refuses to lock a card that still contains one.
 
-## 三種可選模式
+- Core tone: `<your core tone: direct / warm / technical / humorous…>`
+- Sentence length and paragraphs: `<your rhythm: short or long sentences; dense or airy>`
+- Usual openings: `<your openings: result / contrast / story / question…>`
+- Usual endings: `<your endings: no CTA / comment / follow / buy…>`
+- Banned patterns: `<your banned patterns: PR-speak, excess emoji, fake numbers…>`
 
-### Mode A：日常／觀察
+## Three optional modes
 
-- 1–3 句，聚焦單一觀察。
-- 不需要為了互動硬加問題或 CTA。
+### Mode A: Daily／observation
 
-### Mode B：成果／ship
+- 1–3 sentences, focused on a single observation.
+- No need to force a question or CTA just to drive engagement.
 
-- 先給可驗證成果，再講過程、使用情境與一個 CTA。
-- 同一 punch／敘事意圖連發前先查近期 outcome。
+### Mode B: Result／ship
 
-### Mode C：長文／復盤
+- Lead with a verifiable result, then the process, the use case and one CTA.
+- Before repeating the same punch or narrative intent, check recent outcomes.
 
-- 開頭直接給矛盾、結果或立場。
-- 一段只做一件事；寫清楚「做了什麼 → 發現什麼 → 為什麼重要 → 下一步」。
-- 收尾只留一個動作。
-- 先分辨觀點文、數據／製程復盤與連載 caption；「長文」不代表無上限延長。字數、段落、標點與 Markdown 只依同平台／同版型的原文或當輪要求決定，修稿時保留使用者已刪除的格式。
+### Mode C: Long-form／retrospective
 
-## 證據與同步發布
+- Open directly with the contradiction, the result or a stance.
+- One thing per paragraph; spell out "what I did → what I found → why it matters → what's next".
+- Leave only one action at the end.
+- First tell apart an opinion piece, a data／process retrospective and a series caption. "Long-form" does not mean unlimited length. Word count, paragraphs, punctuation and Markdown follow only the original posts of the same platform／layout or the request this turn, and when revising keep the formatting the user has already removed.
 
-- 數字必須有來源；不知道就留白。
-- 使用者若明示跨平台同步且只要一份文案，維持一份 canonical copy，再抽取必要標題／欄位。
+## Evidence and synchronized publishing
+
+- Every number needs a source; leave it blank if you do not know.
+- If the user explicitly asks for cross-platform sync and wants only one copy, keep one canonical copy and then extract the required titles／fields.

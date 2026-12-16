@@ -1,32 +1,32 @@
 # P0 Content planning
 
-## 目標
+## Goal
 
-把下一個可執行內容序列寫進 `current_brief.md`。它只存方向、平台政策與下一步，不存績效數字；發布與成效分別進 structured ledgers。
+Write the next executable content sequence into `current_brief.md`. It stores only direction, platform policy and next steps, never performance numbers; publishing and performance go into the structured ledgers respectively.
 
-## 流程
+## Flow
 
-1. 從對話判定主目標：陌生觸及、star、客戶私訊、社群轉化、追更或品牌信任。資訊已足夠就直接規劃，不重問。
-2. 必須先跑 compact comparables context：`python -B scripts/social_data.py comparables --platform <platform> --content-type <content_type> --surface <surface> --maturity <maturity> --limit 2 --format json`。只用同平台／同 maturity cohort；它必須帶出原文、長度／版型、關鍵字、語氣、標點、日期／星期／分鐘與 outcomes，規劃時實際引用這些欄位。若沒有合格樣本，明示「無可比案例」再退回 brief／rules，不補造 pattern。
-   - 四個 filter 缺一個時，輸出會標成 `cohort_is_exact:false` 與 `outcome_comparison_allowed:false`，只能拿來找資料，不能比較成效。
-   - 選樣固定按發布時間取最近案例，明示 `performance_ranked:false`；它不是「最佳文案榜」，不得把回傳順序解讀成勝負或爆款分數。
-3. 跑 latest summary 只查看 KPI 與前篇是否仍成長；題材、archetype、CTA 與格式差異一律從 comparables context 讀，不把不同時間窗硬比。
-   X 內容另讀 `x.md` 的 For You 來源與邊界；把 hook、媒體、連結、hashtag 與發布時間當待驗證變因，不依公開權重預估觸及。
-4. 選 3–5 個內容 slot。每個 slot 只寫：題材、主目標、平台、archetype、唯一 CTA、要驗證的假設。
-5. 同敘事意圖與 archetype 保持間隔；前篇仍在長尾成長時，下一篇換 intent 或延後。
-6. 使用者明示同步發布時，slot 只維護一份 canonical copy。
-7. 更新 `current_brief.md` 的當前方向。舊 14 天表若需要追溯，留在 `content_plan.md` legacy archive，不再追加績效。
+1. Determine the primary goal from the conversation: stranger reach, stars, customer DMs, community conversion, follows or brand trust. If the information is already enough, plan directly and do not ask again.
+2. You must first run the compact comparables context: `python -B scripts/social_data.py comparables --platform <platform> --content-type <content_type> --surface <surface> --maturity <maturity> --limit 2 --format json`. Use only the same-platform／same-maturity cohort. It must bring out the original text, length／layout, keywords, tone, punctuation, date／weekday／minute and outcomes, and the plan must actually cite those fields. If there is no qualifying sample, say plainly "no comparable case" and then fall back to the brief／rules, never fabricating a pattern.
+   - If any of the four filters is missing, the output is marked `cohort_is_exact:false` and `outcome_comparison_allowed:false`, and can be used only to find data, not to compare performance.
+   - Sampling always takes the most recent cases by publish time and states `performance_ranked:false`; it is not a "best copy leaderboard", and the return order must never be read as a win-lose result or a viral score.
+3. Run the latest summary only to look at KPIs and whether the previous post is still growing. Differences in topic, archetype, CTA and format are always read from the comparables context, and never compare different time windows head to head.
+   For X content, also read the For You sources and boundaries in `x.md`. Treat the hook, media, links, hashtags and publish time as variables to test, and do not estimate reach from the public weights.
+4. Pick 3–5 content slots. Each slot records only: topic, primary goal, platform, archetype, the single CTA and the hypothesis to validate.
+5. Keep a gap between the same narrative intent and archetype; while the previous post is still growing in the long tail, change the intent or delay the next post.
+6. When the user explicitly asks for sync publishing, each slot maintains only one canonical copy.
+7. Update the current direction in `current_brief.md`. If the old 14-day table needs to be traced, leave it in the `content_plan.md` legacy archive and stop appending performance to it.
 
-## 輸出
+## Output
 
-- 先給下一篇的明確建議。
-- 再給後續 2–4 個 slot 與各自目的。
-- 把要驗證的差異寫成 experiment plan；同時改多個變因時標 confound，不稱 A/B。
+- First give an explicit recommendation for the next post.
+- Then give the following 2–4 slots and the purpose of each.
+- Write the differences to be validated as an experiment plan; when several variables change at once, mark a confound and do not call it an A/B test.
 
-## 不做
+## Do not
 
-- 不為湊滿 14 天硬排。
-- 不從單篇爆款直接複製成鐵則。
-- 不把成效數字抄進 plan／voice／platform prose。
-- 不同平台口徑、不同 maturity、不同題材不可直接排成勝負榜。
-- 發布日期、星期與精確分鐘只作候選變因；comparables 顯示同分鐘高低結果時，不得推薦固定黃金時段或宣稱因果。
+- Do not force-fill the 14 days just to complete them.
+- Do not turn a single hit directly into an iron rule.
+- Do not copy performance numbers into the plan／voice／platform prose.
+- Different platform definitions, different maturity or different topics must never be ranked into a win-lose table directly.
+- Publish date, weekday and exact minute are only candidate variables; when comparables show high and low results at the same minute, never recommend a fixed golden slot or claim causation.

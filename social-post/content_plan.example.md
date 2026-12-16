@@ -1,58 +1,58 @@
-# 內容規劃（14 天輪播日曆）— 範例
+# Content plan (14-day rotating calendar) — example
 
-> ⚠️ **這是虛構示範檔**。第一次跟 Claude 說「幫我排社群內容日曆」，它會依你的目標和頻率覆寫這個檔。
+> ⚠️ **This is a fictional demo file.** The first time you tell Claude "plan my social media content calendar", it will overwrite this file based on your goals and frequency.
 >
-> 虛構角色：林思萱 Vivi，慢烤麵包店老闆娘（對應 `style_profile.example.md`）
+> Fictional persona: Vivi Lin, owner of Slow Bake bakery (matches `style_profile.example.md`)
 
-_最後更新：範例_
-_目標配比：品牌 / 來店客人 / 季節新品推廣_
-_頻率：每週 3-4 篇（不過度發文）_
-_平台：FB 主、IG 配合、Threads 暫不開_
+_Last updated: example_
+_Target mix: brand / in-store visitors / seasonal new product promotion_
+_Frequency: 3–4 posts a week (no over-posting)_
+_Platforms: Facebook primary, Instagram supporting, Threads not enabled for now_
 
-## 本輪日曆
+## Current calendar
 
-| 日 | 公式 | 平台 | 主目標 | 題材提示 |
+| Day | Formula | Platform | Primary goal | Topic hint |
 |---|---|---|---|---|
-| 1 | F2 截圖先丟再講 | FB | 品牌 | 烤箱剛出爐照 + 一句觀察 |
-| 2 | （休息日） | — | — | |
-| 3 | F1 社群里程碑 | FB | 來店 | 里程碑＋「下週想要哪款麵包？」單一 CTA |
-| 4 | Mode A 日常碎碎念 | FB | 品牌 | 客人小故事 / 天氣 |
-| 5 | F1 新品更新 | FB + IG | 推廣 | 本週季節新品發表 |
-| 6 | （休息日） | — | — | |
-| 7 | F2 截圖吐槽 | FB | 品牌 | 麵團發壞或烤裂的照，自嘲 |
-| 8 | Mode A 日常 | FB | 品牌 | 散步/淡水景 |
-| 9 | F1 里程碑 | FB | 來店 | 2,500 追蹤達成感言 |
-| 10 | （休息日） | — | — | |
-| 11 | F3 翻車復盤 | FB 長文 | 品牌深度 | 「做麵包 N 年才懂的三件事」 |
-| 12 | F1 新品更新 | FB + IG | 推廣 | 下一款新品或回歸款 |
-| 13 | Mode A 碎念 | FB | 品牌 | 短感想 |
-| 14 | F2 截圖 | FB | 品牌 | 週末人潮照 |
+| 1 | F2 post the screenshot first, then talk | FB | Brand | Fresh-out-of-the-oven photo + one observation |
+| 2 | (rest day) | — | — | |
+| 3 | F1 community milestone | FB | In-store | Milestone + a single CTA: "which bread next week?" |
+| 4 | Mode A daily musings | FB | Brand | A customer story / the weather |
+| 5 | F1 new product update | FB + IG | Promotion | This week's seasonal launch |
+| 6 | (rest day) | — | — | |
+| 7 | F2 screenshot gripe | FB | Brand | A photo of dough that failed to proof or a loaf that cracked, self-deprecating |
+| 8 | Mode A daily | FB | Brand | A walk / Tamsui scenery |
+| 9 | F1 milestone | FB | In-store | Thank-you note for reaching 2,500 followers |
+| 10 | (rest day) | — | — | |
+| 11 | F3 flop retrospective | FB long-form | Brand depth | "Three things I only understood after N years of baking" |
+| 12 | F1 new product update | FB + IG | Promotion | The next new product or a returning favorite |
+| 13 | Mode A musings | FB | Brand | A short reflection |
+| 14 | F2 screenshot | FB | Brand | A photo of the weekend crowd |
 
-## 輪到第 15 天怎麼辦
+## What happens on day 15
 
-從 Day 1 重來。**同一公式第二次出現時題材要換**（例：Day 3 里程碑是粉絲數，Day 9 里程碑改成「開店 N 週年」）。
+Start over from Day 1. **When the same formula comes around a second time, change the topic** (for example, the Day 3 milestone is follower count, and the Day 9 milestone becomes "N years since opening").
 
-## 今天是第幾天？
+## Which day is today?
 
-**最近發文日期**：範例尚未開始
-**今天在哪一天**：Day 1
+**Most recent post date**: example not started
+**Today is on**: Day 1
 
-## 戰績記錄（每篇發完追加）
+## Results log (append after each post)
 
-<!-- 格式：| 日期 | Day | 公式 | 平台 | 讚 | 留 | 分享 | 備註（可含 HH:MM 時間戳追蹤快照） | -->
+<!-- Format: | Date | Day | Formula | Platform | Likes | Comments | Shares | Notes (may include an HH:MM timestamp to track snapshots) | -->
 
-| 日期 | Day | 公式 | 平台 | 讚 | 留 | 分享 | 備註 |
+| Date | Day | Formula | Platform | Likes | Comments | Shares | Notes |
 |---|---|---|---|---|---|---|---|
-| _（尚無）_ | | | | | | | |
+| _(none yet)_ | | | | | | | |
 
-## Review 節奏
+## Review rhythm
 
-每 2 週跟 Claude 說「review 一下」，它會：
-1. 讀戰績表
-2. 找表現最好的 2 個公式、最差的 2 個
-3. 建議下一輪調整（好的提頻、差的降頻換題材）
-4. 把新日曆寫回上方，舊的搬到下面「歷史日曆」段存檔
+Every 2 weeks, tell Claude "review this". It will:
+1. Read the results table
+2. Find the 2 best-performing and 2 worst-performing formulas
+3. Suggest adjustments for the next round (post the good ones more often, post the weak ones less and change their topics)
+4. Write the new calendar back above, and move the old one down to the "History calendar" section for archiving
 
-## 歷史日曆
+## History calendar
 
-_（尚無）_
+_(none yet)_

@@ -33,7 +33,7 @@ def parse(text: str) -> tuple[str, list[tuple[int, str, str]]]:
 
 
 def index_text(prefix: str, cases: list[tuple[int, str, str]]) -> str:
-    output = [prefix.rstrip(), "", "---", "", "## Case archive navigation", "", "每個 Case 已拆成獨立檔案；永久 ID 不變。最新結構化成效以 `../data/*.jsonl` 為準。", "", "| Case | 標題 | 檔案 |", "|---:|---|---|"]
+    output = [prefix.rstrip(), "", "---", "", "## Case archive navigation", "", "Each Case is split into its own file; permanent IDs never change. The latest structured performance data lives in `../data/*.jsonl`.", "", "| Case | Title | File |", "|---:|---|---|"]
     for case_id, title, _ in sorted(cases, reverse=True):
         safe_title = title.replace("|", "／")
         output.append(f"| {case_id} | {safe_title} | [Case {case_id}](cases/case-{case_id:02d}.md) |")

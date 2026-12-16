@@ -1,60 +1,60 @@
 # P2 Draft and publish
 
-## Draft context（先少後多）
+## Draft context (start small, then add)
 
-1. 讀 `voice_quick.md` 與 `current_brief.md`。
-2. 必須先跑 `python -B scripts/social_data.py comparables --platform <platform> --content-type <content_type> --surface <surface> --maturity <maturity> --limit 2 --format json`，並在選 hook、版型、長度、關鍵字、語氣、標點與 CTA 時實際使用它帶出的原文與 feature fields。預設只取 2 篇，避免把整庫塞進 context；若結果為空，明示沒有同 cohort 樣本，不臆造成功規則。
-   - 平台、maturity、content type、surface 四個 filter 必須都有值；否則 `outcome_comparison_allowed:false`，不可用成效做選擇。
-   - 回傳順序只代表最近發布，`performance_ranked:false`；不把第一篇叫冠軍，也不推導通用爆款分數。
-3. comparables 的日期、星期、精確分鐘只供提出待驗證候選，不得當生成分數、因果權重或固定黃金時段；同分鐘有高低反例時更不得以時間排名文案。
-4. 從 `data/rule_registry.json` 找任務相關規則，只開必要的 `rules/RNN.md`。
-5. 從 formula index 找一個目標公式，只開該 formula 檔；不要讀完整公式庫。
-6. X 草稿另讀 `x.md` 的演算法邊界與 Social Post 使用方式；草稿階段不讀平台 UI 流程。只有使用者確認要實際發布後，才核對目標平台的 UI 與限制。
-7. 只有重新學 voice／深度仿寫時才讀完整 `style_profile.md` 或使用者明確指定的 voice Skill。
+1. Read `voice_quick.md` and `current_brief.md`.
+2. You must first run `python -B scripts/social_data.py comparables --platform <platform> --content-type <content_type> --surface <surface> --maturity <maturity> --limit 2 --format json`, and actually use the original text and feature fields it returns when choosing the hook, layout, length, keywords, tone, punctuation and CTA. It takes only 2 posts by default, to avoid stuffing the whole library into context. If the result is empty, say plainly that there are no same-cohort samples and never invent a winning rule.
+   - The platform, maturity, content type and surface filters must all have values; otherwise `outcome_comparison_allowed:false` and performance must not be used to make choices.
+   - The return order only reflects the most recent publishing, `performance_ranked:false`; never call the first post the champion or derive a general viral score.
+3. The date, weekday and exact minute in comparables are only for proposing hypotheses to test. They must not be used as a generation score, a causal weight or a fixed golden slot; when the same minute has both high and low counterexamples, never rank copy by time.
+4. Find the task-relevant rules in `data/rule_registry.json` and open only the necessary `rules/RNN.md`.
+5. Find one target formula in the formula index and open only that formula file; do not read the whole formula library.
+6. For X drafts, also read the algorithm boundaries and Social Post usage in `x.md`; do not read the platform UI flow at the draft stage. Check the target platform's UI and limits only after the user confirms they want to actually publish.
+7. Read the full `style_profile.md` or a voice Skill the user explicitly named only when re-learning the voice or doing deep imitation.
 
-## ChatGPT Chat／缺本機資料時
+## ChatGPT Chat／when local data is missing
 
-- ChatGPT Chat 可用 Skill 時仍走 P2，但先辨認實際可讀到的是私人安裝版，還是只有 GitHub 公開範本。公開 `voice_quick.md` 的待填欄位不是使用者語氣；不得聲稱「已照你的格式」或以通用 Mode C 定義代替真實樣本。
-- 若沒有 shell，不能假裝執行 `social_data.py comparables`。改讀當前可存取的私人 quick card、對應 `style_profile.md` 段落及使用者提供的原文／截圖；以同平台、同 surface、同意圖的樣本作質性對照，明示未做成效排序。若連私人樣本都不可讀，先索取一篇原文或請使用者在 ChatGPT 明確選取可用的私人 Skill／專案來源；最多交付標成「未校準」的初稿，不把它當可直接發佈的作者個人版。
-- 有 shell 但 exact cohort 回傳 0 篇，也不能跨用其他 surface 的長度或時間做硬規則。可借相近樣本的語氣與節奏，成效與字數只列待測假設。
-- 同一篇修改時，保留使用者已刪掉的句號、emoji、Markdown 強調等限制，不在後續版本加回。這些是該篇的明示修訂，除非使用者要求，不能擴成所有貼文的永久禁令。
+- When ChatGPT Chat can use the Skill, still follow P2, but first work out whether what you can actually read is the private installed version or only the public GitHub template. The blank fields of the public `voice_quick.md` are not the user's voice. Never claim "done in your format", and never substitute a generic Mode C definition for real samples.
+- Without a shell, never pretend to have run `social_data.py comparables`. Instead read the private quick card, the matching `style_profile.md` sections and the original text／screenshots the user provided that you can currently access. Compare qualitatively using samples of the same platform, same surface and same intent, and state plainly that no performance ranking was done. If even private samples are unreadable, first ask for one original post, or ask the user to explicitly select an available private Skill／project source in ChatGPT. At most, deliver a draft labeled "uncalibrated", and never treat it as the author's personal version that can be published directly.
+- With a shell but an exact cohort that returns 0 posts, you also must not borrow another surface's length or timing as hard rules. You may borrow the tone and rhythm of similar samples, and list performance and word count only as hypotheses to test.
+- When revising the same post, keep the constraints the user has already removed, such as periods, emoji and Markdown emphasis, and do not add them back in later versions. These are that post's explicit revisions, and unless the user asks, they cannot be widened into a permanent ban for all posts.
 
-## 發文前三檢查
+## Three checks before posting
 
-- 用 structured latest snapshot 判斷前篇 maturity、是否仍成長、最近三篇陌生分發與題材／意圖冷卻；不要從 `content_plan.md` 讀舊績效。
-- 確認草稿決策來自同平台／同 maturity／同 content type／同 surface 的 comparables；跨 cohort 只能列差異，不可排成勝負榜。
-- 題材、素材、平台與「一稿同步」若已由使用者說明，直接採用，不重問。
-- 個人帳號／頻道的內容禁區只讀 `current_brief.md`；通用平台文件不可硬編使用者的私人政策。
-- 只有使用者要求實際操作發布才啟用瀏覽器；寫草稿不需要。
+- Use the structured latest snapshot to judge the previous post's maturity, whether it is still growing, the last three posts' stranger distribution and the topic／intent cooldown. Do not read old performance from `content_plan.md`.
+- Confirm the draft's decisions come from comparables of the same platform／maturity／content type／surface. Across cohorts you may list differences only, and must not rank a win-lose table.
+- If the user has already stated the topic, assets, platform and "one copy for sync", use it directly and do not ask again.
+- Content no-go areas for a personal account／channel are read only from `current_brief.md`; generic platform documents must not hard-code the user's private policy.
+- Enable the browser only when the user asks for actual publishing; writing a draft does not need it.
 
-## 產稿
+## Producing the draft
 
-1. 先決定這篇唯一主目標：陌生觸及、討論、追更、star、私訊或社群轉化。
-2. 選一個 content archetype、一個 hook、一個 CTA；不要把多個公式疊成 dashboard。
-3. 使用者明示同步時，只產一份 canonical copy。YouTube 標題可取第一句或另給一行必填標題，但正文不維護第二套。
-4. Mode C 先判斷是數據／製程復盤、觀點文，還是連載 caption；「長文」不是越長越好。沿用與該 surface 相符的實際樣本節奏，刪掉重複推論、科普式解說與為了湊互動硬加的問題。沒有同 cohort 樣本時先給精簡可讀稿，不把另一種 surface 的字數或時間硬套到目標平台。
-5. 生成後做 quick QA：
-   - 首段 5 秒內讀得懂，沒有多層 meta。
-   - 數字都有來源；不把推論寫成事實。
-   - 語氣像 `voice_quick.md`，沒有顧問腔／AI 總結腔。
-   - 只有一個 CTA；沒有不必要 hashtag、emoji 或外部連結。
-   - 實際數一次字數、段落、換行、標點、emoji、Markdown 符號；和所選樣本或使用者明示格式逐項對照。若 FB 正文要求純文字，不在 copy 內插入 `**粗體**`、標題或分析註解。
-   - Reels／Shorts caption 不假裝能補救片內留存。
-6. 任一項失敗就先重寫，再交付；不要讓使用者替系統做第一輪刪減。
+1. First decide the single primary goal of this post: stranger reach, discussion, follows, stars, DMs or community conversion.
+2. Pick one content archetype, one hook and one CTA; do not stack several formulas into a dashboard.
+3. When the user explicitly asks for sync, produce only one canonical copy. A YouTube title may take the first sentence or be given as a separate required title line, but never maintain a second body.
+4. For Mode C, first judge whether it is a data／process retrospective, an opinion piece or a series caption; "long-form" does not mean longer is better. Follow the rhythm of actual samples that match that surface, and cut repeated inference, explainer-style exposition and questions forced in to drive engagement. With no same-cohort samples, give a lean, readable draft first and never force another surface's word count or timing onto the target platform.
+5. After generating, do a quick QA:
+   - The first paragraph can be understood within 5 seconds, with no layered meta.
+   - Every number has a source; inference is never written as fact.
+   - The tone sounds like `voice_quick.md`, with no consultant or AI-summary voice.
+   - There is only one CTA, and no unnecessary hashtags, emoji or external links.
+   - Actually count the words, paragraphs, line breaks, punctuation, emoji and Markdown symbols once, and compare item by item against the chosen samples or the format the user stated. If the FB body requires plain text, never insert `**bold**`, headings or analysis notes in the copy.
+   - A Reels／Shorts caption never pretends it can rescue in-video retention.
+6. If any item fails, rewrite before delivering; never make the user do the first round of cuts for the system.
 
-## 確認與發布
+## Confirmation and publishing
 
-1. 把最終 copy 與平台清單完整顯示給使用者。
-2. 取得當前對話的明確確認；若使用者本 session 已授權免逐次確認，依 SKILL.md 執行。
-3. 讀本次目標平台 reference 與 `last_verified`。UI／限制若可能已變，先查官方來源。
-4. 依序發布；每個平台回報結果與連結。任何平台失敗就停，說明已完成與卡住項目。
+1. Show the user the final copy and the full list of platforms.
+2. Get an explicit confirmation in the current conversation; if the user has authorized skipping per-action confirmation for this session, follow SKILL.md.
+3. Read this run's target platform reference and its `last_verified`. If the UI／limits may have changed, check the official source first.
+4. Publish in order, and report the result and link for each platform. If any platform fails, stop and explain what is done and what is stuck.
 
-## 發布後
+## After publishing
 
-- 發布事實用 outcome bundle 寫 `posts.jsonl`；還沒有洞察時可建立 awaiting snapshot，missing 用 `null`。
-- 不更新 `content_plan.md` 的績效 row。新數據只進 structured ledgers。
-- 使用者回傳洞察時切 P3；跨篇比較切 P4。
+- Write the publishing facts to `posts.jsonl` through an outcome bundle; if there are no insights yet you may create an awaiting snapshot, using `null` for missing values.
+- Do not update the performance rows in `content_plan.md`. New data goes only into the structured ledgers.
+- When the user sends back insights, switch to P3; for cross-post comparison, switch to P4.
 
-## 沒題材
+## No topic
 
-若使用者真的沒有題材，才依 current brief 提 3 個互斥選項：日常觀察、可展示成果、數據復盤。寧可跳過，不為日曆湊文。
+Only if the user truly has no topic, propose 3 mutually exclusive options based on the current brief: daily observation, a showable result, or a data retrospective. Better to skip than to pad the calendar with a post.

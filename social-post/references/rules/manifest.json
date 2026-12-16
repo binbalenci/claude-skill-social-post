@@ -3,51 +3,51 @@
   "rules": [
     {
       "rule_id": "R1",
-      "title": "一篇只服務一個主要目標",
+      "title": "One post serves one primary goal",
       "path": "R01.md",
-      "sha256": "4998b55a78d402816dccb71da085a90185923be396036c1f5e8fab86a33b00a7"
+      "sha256": "c3e1a00481d6de0abc15cc2f21b8bd70149816388b75a7f2b36838ea1ba49db8"
     },
     {
       "rule_id": "R2",
-      "title": "觀測事實與推論分欄",
+      "title": "Separate observed facts from inferences",
       "path": "R02.md",
-      "sha256": "b6dec5c05e472e2c45d3343c1b0aa9fc791cf2259fa1261d45b94a3547617761"
+      "sha256": "3cf07f61e15be7c9fc46c017fd440a3149df765f63d9a962bd835f634a492dac"
     },
     {
       "rule_id": "R3",
-      "title": "只比較相近 maturity",
+      "title": "Compare only similar maturity",
       "path": "R03.md",
-      "sha256": "0e31f048d81c6ee588673c2db18c817d7ebd85ef2592f8d8a8750af540418710"
+      "sha256": "f56c4be5cbf0acce8caa5264ad6e2034031924a26fe518792b5cc1dc946a539e"
     },
     {
       "rule_id": "R4",
-      "title": "分開讀 distribution、watch quality 與 conversion",
+      "title": "Read distribution, watch quality and conversion separately",
       "path": "R04.md",
-      "sha256": "2cfb4ddec2b0fe35cef9ce0c976dc2c103c594f7a87cb1cfae338bbae8db6b0c"
+      "sha256": "dc714957e910f8889591fb07d91db783ff4bca7d8f9b3519b51c5195fd62bcfc"
     },
     {
       "rule_id": "R5",
-      "title": "變因同時改動就列 confound",
+      "title": "When variables change together, list a confound",
       "path": "R05.md",
-      "sha256": "ced4c4421c6864bd09b787976be0e0ddd8192e72b42e473dc9f7a16fc413b346"
+      "sha256": "633d4200b9618083bda57be88c26f547e00555de1d5546d25a0a5127ff3f4cf8"
     },
     {
       "rule_id": "R6",
-      "title": "時段先當假設",
+      "title": "Treat time slots as hypotheses first",
       "path": "R06.md",
-      "sha256": "4154bd7e69a7d06a0c58d74b8e958cd33b3c5fca0c0f612d765facf6eb84fd27"
+      "sha256": "c7d7e5da1ae3d9aaea5e7463de0ef0aa75e9f4458cfb22ba675c8a118c16c9a8"
     },
     {
       "rule_id": "R7",
-      "title": "跨平台快照不得混成單一平台",
+      "title": "Never blend cross-platform snapshots into a single platform",
       "path": "R07.md",
-      "sha256": "9e6760c8493eea3364d5f36093f47e37fbcfe3b3c4fa12f3768fd31432a6ca00"
+      "sha256": "37cab3a103b9899aa2f27d6f47d2edfbc921c567dc6b71cdebb29c8d2dea805d"
     },
     {
       "rule_id": "R8",
-      "title": "私人學習與公開方法分離",
+      "title": "Keep private learning separate from the public method",
       "path": "R08.md",
-      "sha256": "6632f0dbfbf4f913c86590980cb518cd6df93102666aa9512d5de9099e94ad75"
+      "sha256": "627677fdf163c32cbabf06295feee72b50e8b55b329c4688ac3aae947c2add9c"
     }
   ]
 }

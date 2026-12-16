@@ -7,7 +7,7 @@
   "rules": [
     {
       "id": "R01",
-      "title": "一篇只服務一個主要目標",
+      "title": "One post serves one primary goal",
       "status": "active",
       "source_file": "references/rules/R01.md",
       "source_line": 1,
@@ -16,7 +16,7 @@
     },
     {
       "id": "R02",
-      "title": "觀測事實與推論分欄",
+      "title": "Separate observed facts from inferences",
       "status": "active",
       "source_file": "references/rules/R02.md",
       "source_line": 1,
@@ -25,7 +25,7 @@
     },
     {
       "id": "R03",
-      "title": "只比較相近 maturity",
+      "title": "Compare only similar maturity",
       "status": "active",
       "source_file": "references/rules/R03.md",
       "source_line": 1,
@@ -34,7 +34,7 @@
     },
     {
       "id": "R04",
-      "title": "分開讀 distribution、watch quality 與 conversion",
+      "title": "Read distribution, watch quality and conversion separately",
       "status": "active",
       "source_file": "references/rules/R04.md",
       "source_line": 1,
@@ -43,7 +43,7 @@
     },
     {
       "id": "R05",
-      "title": "變因同時改動就列 confound",
+      "title": "When variables change together, list a confound",
       "status": "active",
       "source_file": "references/rules/R05.md",
       "source_line": 1,
@@ -52,7 +52,7 @@
     },
     {
       "id": "R06",
-      "title": "時段先當假設",
+      "title": "Treat time slots as hypotheses first",
       "status": "emerging",
       "source_file": "references/rules/R06.md",
       "source_line": 1,
@@ -61,7 +61,7 @@
     },
     {
       "id": "R07",
-      "title": "跨平台快照不得混成單一平台",
+      "title": "Never blend cross-platform snapshots into a single platform",
       "status": "active",
       "source_file": "references/rules/R07.md",
       "source_line": 1,
@@ -70,7 +70,7 @@
     },
     {
       "id": "R08",
-      "title": "私人學習與公開方法分離",
+      "title": "Keep private learning separate from the public method",
       "status": "active",
       "source_file": "references/rules/R08.md",
       "source_line": 1,
